@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Shift</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Rubik,'Heebo',Arial,sans-serif;background:#F5FAFB;color:#091D3F;line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:40px clamp(20px,4vw,48px)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+  header img{height:42px;width:auto;display:block}
+  h1{font-size:24px;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+  .card{display:block;background:#fff;border:1px solid #DCE7EC;border-radius:14px;padding:20px;text-decoration:none;color:inherit;border-top:5px solid #8CEB45;transition:transform .15s,box-shadow .15s}
+  .card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px rgba(9,29,63,.08)}
+  .card h2{font-size:19px;margin:0 0 6px}
+  .card span{font-size:14px;color:#43536C;direction:ltr;display:block;text-align:right}
+  .status{color:#43536C;font-size:15px;margin-top:20px}
+  .back{color:#2A3B57;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>האתרים שלי</h1>
+    <a href="/" aria-label="חזרה לאתר"><img src="images/logo.png" alt="Shift"></a>
+  </header>
+  <ul class="grid" id="sites"></ul>
+  <p class="status" id="status">טוען…</p>
+</div>
+<script>
+(function(){
+  var OWNER = 'michalmconsult-prog';
+  var DOMAIN = 'shift-ml.co.il';
+  var CACHE_KEY = 'shift-hub-sites';
+
+  // אתרים שלא יושבים ב-GitHub (למשל ב-Wix) — להוסיף כאן ידנית:
+  // { name: 'שם האתר', url: 'https://...' }
+  var MANUAL = [];
+
+  var list = document.getElementById('sites');
+  var status = document.getElementById('status');
+
+  function render(sites, note){
+    var all = sites.concat(MANUAL);
+    var seen = {};
+    all = all.filter(function(s){ var k = s.url.replace(/\/+$/,''); if(seen[k]) return false; seen[k] = 1; return true; });
+    all.sort(function(a,b){ return a.name.localeCompare(b.name, 'he'); });
+    list.innerHTML = '';
+    all.forEach(function(s){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'card'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      var h = document.createElement('h2'); h.textContent = s.name;
+      var u = document.createElement('span'); u.textContent = s.url.replace(/^https?:\/\//,'').replace(/\/$/,'');
+      a.appendChild(h); a.appendChild(u); li.appendChild(a); list.appendChild(li);
+    });
+    status.textContent = note || (all.length ? '' : 'לא נמצאו אתרי משנה.');
+  }
+
+  function loadCache(){ try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch(e){ return null; } }
+  function saveCache(s){ try { localStorage.setItem(CACHE_KEY, JSON.stringify(s)); } catch(e){} }
+
+  var cached = loadCache();
+  if (cached && cached.length) render(cached, 'מעדכן…');
+
+  fetch('https://api.github.com/users/' + OWNER + '/repos?per_page=100&sort=updated', { headers: { 'Accept': 'application/vnd.github+json' } })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(repos){
+      var withPages = repos.filter(function(r){ return r.has_pages && !r.archived; });
+      return Promise.all(withPages.map(function(r){
+        var raw = 'https://raw.githubusercontent.com/' + OWNER + '/' + r.name + '/' + r.default_branch + '/CNAME';
+        return fetch(raw, { cache: 'no-cache' })
+          .then(function(res){ return res.ok ? res.text() : ''; })
+          .then(function(txt){
+            var host = (txt || '').trim().split(/\s+/)[0].toLowerCase();
+            if (!host || host === DOMAIN || host === 'www.' + DOMAIN) return null;
+            if (host.slice(-(DOMAIN.length + 1)) !== '.' + DOMAIN) return null;
+            return { name: (r.description || '').trim() || host.split('.')[0], url: 'https://' + host + '/' };
+          })
+          .catch(function(){ return null; });
+      }));
+    })
+    .then(function(found){
+      var sites = found.filter(Boolean);
+      saveCache(sites);
+      render(sites);
+    })
+    .catch(function(){
+      if (cached && cached.length) render(cached, 'הרשימה מהביקור הקודם — לא הצלחתי לבדוק עכשיו אם נוספו אתרים.');
+      else render([], 'לא הצלחתי לטעון את רשימת האתרים כרגע. נסי שוב בעוד כמה דקות.');
+    });
+})();
+</script>
+</body>
+</html>
