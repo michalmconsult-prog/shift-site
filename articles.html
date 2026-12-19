@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מאמרים | מיכל לוי – Shift</title>
+<meta name="description" content="כל המאמרים של מיכל לוי בעיתון פוליסה: AI, הטמעת מערכות ואימוץ טכנולוגיה בסוכנויות ביטוח ובארגונים.">
+<meta property="og:title" content="מאמרים | מיכל לוי – Shift">
+<meta property="og:description" content="מערכות חדשות לא נכשלות בגלל הטכנולוגיה. הן נכשלות כשאנשים לא עובדים איתן.">
+<link rel="canonical" href="https://shift-ml.co.il/articles.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shift-ml.co.il/articles.html">
+<meta property="og:site_name" content="Shift">
+<meta property="og:image" content="https://shift-ml.co.il/images/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="images/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;0,800;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5FAFB}
+a{color:#091D3F}a:hover{color:#2E5A12}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8CEB45;outline-offset:3px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+.card{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:20px;background:#FFFFFF;border:1px solid #DCE7EC}
+.card mark{background:#DFF8C8;color:inherit;padding:0 2px;border-radius:3px}
+#q::placeholder{color:#6B7A90}
+[hidden]{display:none !important}
+</style>
+<style>*{box-sizing:border-box} img{max-width:100%}</style>
+</head>
+<body>
+<div dir="rtl" style="font-family: Rubik, 'Heebo', Arial, sans-serif; color: #091D3F; background: #F5FAFB; line-height: 1.6; font-size: 18px">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #DCE7EC">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="index.html" aria-label="Shift, לדף הבית" style="display: flex; align-items: center; min-height: 44px">
+        <img src="images/logo.png" alt="Shift – אנשים. מערכות. תוצאות." style="height: 50px; width: auto; display: block">
+      </a>
+      <nav aria-label="ניווט ראשי" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px; font-weight: 500">
+        <a href="index.html#services" style="text-decoration: none">מה מקבלים</a>
+        <a href="articles.html" aria-current="page" style="text-decoration: underline; text-decoration-color: #8CEB45; text-decoration-thickness: 3px; text-underline-offset: 6px">מאמרים</a>
+        <a href="index.html#about" style="text-decoration: none">מי אני</a>
+        <a href="index.html#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 22px; background: #091D3F; color: #FFFFFF; text-decoration: none">לתיאום שיחה</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 48px) clamp(64px, 8vw, 112px); display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+      <a href="index.html#articles" style="font-size: 16px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">חזרה לדף הבית</a>
+      <h1 style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.12; font-weight: 800">מאמרים</h1>
+      <p style="margin: 0; color: #43536C">כל הטורים שכתבתי לסוכני ביטוח בעיתון פוליסה, על AI, פרויקטים טכנולוגיים ושינוי ארגוני. מהחדש לישן.</p>
+    </div>
+    <div role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 560px">
+      <label for="q" style="font-size: 16px; font-weight: 500">חיפוש במאמרים</label>
+      <div style="position: relative">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43536C" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="למשל: בוט, אמון, הטמעה" style="width: 100%; min-height: 52px; padding: 0 48px 0 16px; border: 1px solid #8FA7B8; border-radius: 26px; font: inherit; background: #FFFFFF; color: #091D3F">
+      </div>
+      <p id="count" aria-live="polite" style="margin: 0; font-size: 15px; color: #43536C; min-height: 1.5em"></p>
+    </div>
+    <ul id="all-articles" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px"></ul>
+    <div id="empty" hidden style="padding: 40px 28px; border-radius: 20px; border: 2px dashed #CFDCE3; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+      <p style="margin: 0; font-size: 19px; font-weight: 500">לא נמצאו מאמרים שמתאימים לחיפוש.</p>
+      <button id="clear" type="button" style="min-height: 48px; padding: 0 24px; border-radius: 24px; border: 2px solid #091D3F; background: #FFFFFF; color: #091D3F; font: inherit; font-weight: 700; cursor: pointer">ניקוי החיפוש</button>
+    </div>
+    <a href="https://polisa.news/author/michalevi/" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 26px; border: 2px solid #091D3F; color: #091D3F; text-decoration: none; font-weight: 700">לעמוד הכותבת שלי בפוליסה</a>
+  </main>
+
+  <footer style="background: #FFFFFF; border-top: 1px solid #DCE7EC">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; color: #43536C">
+      <img src="images/logo.png" alt="Shift – אנשים. מערכות. תוצאות." style="height: 40px; width: auto; display: block">
+      <span>© 2026 Shift</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var list=document.getElementById('all-articles'), input=document.getElementById('q'),
+      count=document.getElementById('count'), empty=document.getElementById('empty'), all=[];
+  function norm(t){return (t||'').toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/["'״׳`\-–—:.,!?()]/g,' ').replace(/\s+/g,' ').trim();}
+  function fmt(d){var p=(d||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:'';}
+  function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+  function hl(text,words){
+    var out=esc(text); if(!words.length) return out;
+    words.forEach(function(w){ if(w.length<2) return;
+      var re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); out=out.replace(re,'<mark>$1</mark>'); });
+    return out;
+  }
+  function render(){
+    var q=norm(input.value), words=q?q.split(' '):[];
+    var items=all.filter(function(a){ var hay=norm(a.title+' '+(a.summary||'')); return words.every(function(w){return hay.indexOf(w)>-1;}); });
+    list.innerHTML='';
+    items.forEach(function(a){
+      var li=document.createElement('li'); li.className='card';
+      li.innerHTML='<span style="font-size:15px;color:#43536C">פוליסה · '+fmt(a.date)+'</span>'+
+        '<h2 style="margin:0;font-size:22px;line-height:1.35;font-weight:700">'+hl(a.title,words)+'</h2>'+
+        '<p style="margin:0;color:#2A3B57;font-size:17px;flex-grow:1">'+hl(a.summary,words)+'</p>'+
+        '<a target="_blank" rel="noopener" style="font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-color:#8CEB45;text-decoration-thickness:3px;text-underline-offset:6px">לקריאת המאמר</a>';
+      li.querySelector('a').href=a.link;
+      li.querySelector('a').setAttribute('aria-label','לקריאת המאמר: '+a.title);
+      list.appendChild(li);
+    });
+    empty.hidden=items.length>0;
+    var n=function(k){return k===1?'מאמר אחד':k+' מאמרים';};
+    count.textContent=q?(items.length?(items.length===1?'נמצא מאמר אחד':'נמצאו '+items.length+' מאמרים'):''):n(all.length);
+  }
+  input.addEventListener('input',render);
+  document.getElementById('clear').addEventListener('click',function(){input.value='';render();input.focus();});
+  fetch('https://raw.githubusercontent.com/michalmconsult-prog/shift-site/main/articles.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('articles.json',{cache:'no-cache'}).then(function(r){return r.json();});}).then(function(items){
+    all=items.filter(function(a){return a&&a.title&&a.link;}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});
+    var p=new URLSearchParams(location.search).get('q'); if(p) input.value=p;
+    render();
+  }).catch(function(){ count.textContent='לא ניתן לטעון את המאמרים כרגע.'; });
+})();
+</script>
+<script src="admin.js" defer></script>
+</body>
+</html>
